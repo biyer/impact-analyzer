@@ -30,23 +30,38 @@ Given a change target (file, function, API endpoint, DB schema, or config key), 
 
 ## Installation
 
-### Project-Level (Recommended)
+### Via Plugin System (Recommended)
+
+Install directly from GitHub inside Claude Code:
+
+```
+/plugin marketplace add balajiiyer/impact-analyzer
+/plugin install impact-analyzer@impact-analyzer
+```
+
+Or from the terminal:
+
+```bash
+claude plugin install impact-analyzer@impact-analyzer
+```
+
+### Manual — Project-Level
 
 Copy the skill into your project's `.claude/skills/` directory:
 
 ```bash
 # From your project root
 mkdir -p .claude/skills
-cp -r path/to/impact-analyzer .claude/skills/impact-analyzer
+cp -r path/to/impact-analyzer/skills/impact-analyzer .claude/skills/impact-analyzer
 ```
 
-### Personal (All Projects)
+### Manual — Personal (All Projects)
 
 Install it globally for your user:
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -r path/to/impact-analyzer ~/.claude/skills/impact-analyzer
+cp -r path/to/impact-analyzer/skills/impact-analyzer ~/.claude/skills/impact-analyzer
 ```
 
 ## Usage
@@ -143,19 +158,24 @@ Impact Analyzer scores changes on 5 dimensions (1-4 scale):
 
 ```
 impact-analyzer/
-  SKILL.md              # Core skill definition (instructions for Claude)
-  README.md             # This file
-  templates/
-    report-full.md      # Full report template
-    report-brief.md     # Brief summary template
-    risk-scoring.md     # Risk scoring reference guide
-  scripts/
-    trace-imports.sh    # Import/dependency tracing helper
-    find-tests.sh       # Test file discovery helper
-    dep-graph.sh        # Dependency graph generator
-    api-surface.sh      # API endpoint scanner
-  examples/
-    example-output.md   # Sample full report output
+  .claude-plugin/
+    plugin.json                 # Plugin manifest for distribution
+  skills/
+    impact-analyzer/
+      SKILL.md                  # Core skill definition
+      templates/
+        report-full.md          # Full report template
+        report-brief.md         # Brief summary template
+        risk-scoring.md         # Risk scoring reference guide
+      scripts/
+        trace-imports.sh        # Multi-language import tracer
+        find-tests.sh           # Test file discovery helper
+        dep-graph.sh            # Dependency graph generator
+        api-surface.sh          # API endpoint scanner
+      examples/
+        example-output.md       # Sample full report output
+  README.md
+  LICENSE
 ```
 
 ## How It Works Under the Hood

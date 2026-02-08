@@ -1,0 +1,16 @@
+{
+  "name": "impact-analyzer",
+  "description": "Analyzes the blast radius and ripple effects of code changes across your entire codebase. Maps dependents, traces imports, identifies affected tests, assesses API surface impact, and produces risk-scored reports with actionable checklists.",
+  "version": "1.0.0",
+  "author": "Balaji Iyer",
+  "license": "MIT",
+  "keywords": [
+    "impact-analysis",
+    "blast-radius",
+    "dependency-graph",
+    "code-review",
+    "risk-assessment",
+    "change-management",
+    "testing"
+  ]
+}
